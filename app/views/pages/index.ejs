@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista 1 Exercício 3</title>
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+    <section>
+  <h1>Reajuste Salarial</h1>
+
+<form action="/salario" method="post">
+
+    <label>Salário</label><br>
+
+    <input
+        type="text"
+        name="salario"
+        value="<%= valores.salario %>"
+    >
+
+    <br><br>
+
+    <button type="submit">Calcular</button>
+
+</form>
+
+<% if(listaErros){ %>
+
+    <% listaErros.errors.forEach(erro => { %>
+        <p style="color:red"><%= erro.msg %></p>
+    <% }) %>
+
+<% } %>
+
+<% if(retorno){ %>
+
+    <h2>Resultado</h2>
+
+    <p>Salário: R$ <%= retorno.salario.toFixed(2) %></p>
+
+    <p>Percentual: <%= retorno.percentual %>%</p>
+
+    <p>Aumento: R$ <%= retorno.aumento.toFixed(2) %></p>
+
+    <p>Novo salário: R$ <%= retorno.novoSalario.toFixed(2) %></p>
+
+<% } %>
+</section>
+</body>
+</html>
